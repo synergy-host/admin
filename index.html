@@ -1,0 +1,3534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergy Sports Academy - Admin Dashboard</title>
+        <link rel="icon" type="image/png" href="img/favicon.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <style>
+        :root {
+            --primary: #0fb8e0;
+            --secondary: #7c4dff;
+            --accent: #3d5afe;
+            --dark-bg: #121826;
+            --dark-card: #1f2937;
+            --dark-border: #374151;
+            --light-text: #f3f4f6;
+            --muted-text: #f0f0f0;
+            --success: #4cc9f0;
+            --danger: #ff416c;
+            --warning: #ffb74d;
+            --info: #00bbbb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--dark-bg) url('img/bg2.png') no-repeat center center fixed;
+    background-size: cover;
+    color: var(--light-text);
+    line-height: 1.6;
+}
+
+        .admin-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            position: relative;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 
+                0 10px 35px rgba(0, 0, 0, 0.15),
+                0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+                0 10px 20px rgba(255, 255, 255, 0.15) inset;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            color: white;
+            
+            overflow: hidden;
+            z-index: 1;
+             transform:translatex(13px) translatey(15px);
+            
+        }
+
+
+
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .sidebar-header {
+            padding: 0 1.5rem 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-logo i {
+            margin-right: 0.5rem;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .admin-email {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            color: var(--muted-text);
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1.5rem;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: white;
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        .nav-link:hover::before, .nav-link.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background-color: var(--primary);
+        }
+
+        .nav-link i {
+            margin-right: 0.8rem;
+            font-size: 1.1rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--light-text);
+        }
+
+        .admin-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+        }
+
+        .btn i {
+            margin-right: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            color: white;
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(67, 97, 238, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(to right, var(--danger), #ff5e7d);
+            color: white;
+            box-shadow: 0 4px 15px rgba(247, 37, 133, 0.3);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(247, 37, 133, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(to right, var(--success), #6bd3f7);
+            color: white;
+            box-shadow: 0 4px 15px rgba(76, 201, 240, 0.3);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 201, 240, 0.4);
+        }
+
+        .btn-warning {
+            background: linear-gradient(to right, var(--warning), #ffca73);
+            color: white;
+            box-shadow: 0 4px 15px rgba(248, 150, 30, 0.3);
+        }
+
+        .btn-warning:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(248, 150, 30, 0.4);
+        }
+
+        .btn-sm {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.8rem;
+        }
+
+        .card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 
+                0 10px 35px rgba(0, 0, 0, 0.15),
+                0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+                0 10px 20px rgba(255, 255, 255, 0.15) inset;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            color: white;
+            
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--dark-border);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--light-text);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 
+                0 10px 35px rgba(0, 0, 0, 0.15),
+                0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+                0 10px 20px rgba(255, 255, 255, 0.15) inset;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            color: white;
+            
+            overflow: hidden;
+            z-index: 1;
+        }
+
+/* Optional: Hover effect to enhance glossiness */
+.stat-card:hover {
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15), 
+                0 0 15px rgba(255, 255, 255, 0.3) inset;
+}
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            background-color: rgba(72, 149, 239, 0.15);
+        }
+
+        .stat-icon.bookings {
+            background-color: rgba(72, 149, 239, 0.15);
+            color: var(--accent);
+        }
+
+        .stat-icon.revenue {
+            background-color: rgba(76, 201, 240, 0.15);
+            color: var(--success);
+        }
+
+        .stat-icon.customers {
+            background-color: rgba(248, 150, 30, 0.15);
+            color: var(--warning);
+        }
+
+        .stat-icon.availability {
+            background-color: rgba(247, 37, 133, 0.15);
+            color: var(--danger);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--light-text);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--muted-text);
+        }
+
+        /* Table Styles */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--dark-border);
+        }
+
+        th {
+            
+            font-weight: 600;
+            color: var(--light-text);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover {
+            background-color: rgba(31, 41, 55, 0.5);
+        }
+
+        td {
+            color: var(--muted-text);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.35rem 0.65rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            line-height: 1;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: baseline;
+            border-radius: 50px;
+        }
+
+        .badge-success {
+            background-color: rgba(76, 201, 240, 0.15);
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background-color: rgba(248, 150, 30, 0.15);
+            color: var(--warning);
+        }
+
+        .badge-danger {
+            background-color: rgba(247, 37, 133, 0.15);
+            color: var(--danger);
+        }
+
+        .badge-info {
+            background-color: rgba(86, 11, 173, 0.15);
+            color: var(--info);
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -0.75rem;
+        }
+
+        .col {
+            flex: 1;
+            padding: 0 0.75rem;
+            min-width: 200px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--light-text);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background-color: var(--dark-card);
+            border: 2px solid var(--dark-border);
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            color: var(--light-text);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(72, 149, 239, 0.2);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background-color: var(--dark-card);
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+            border: 1px solid var(--dark-border);
+        }
+
+        .modal.show .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--dark-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--light-text);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--dark-border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+        }
+
+        .close {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--muted-text);
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .close:hover {
+            color: var(--danger);
+        }
+
+        /* Calendar Styles */
+        .calendar-container {
+            margin-bottom: 2rem;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .calendar-nav {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .calendar-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--light-text);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+        }
+
+        .calendar-day-header {
+            text-align: center;
+            font-weight: 600;
+            padding: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--muted-text);
+        }
+
+        .calendar-day {
+            background-color: var(--dark-card);
+            border-radius: 6px;
+            padding: 0.75rem;
+            min-height: 100px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: relative;
+            border: 1px solid var(--dark-border);
+        }
+
+        .calendar-day.empty {
+            background-color: transparent;
+            box-shadow: none;
+            border: none;
+        }
+
+        .day-number {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--light-text);
+        }
+
+        .day-events {
+            list-style: none;
+        }
+
+        .day-event {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.4rem;
+            margin-bottom: 0.3rem;
+            border-radius: 4px;
+            background-color: rgba(72, 149, 239, 0.15);
+            color: var(--accent);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .day-event.full {
+            background-color: rgba(247, 37, 133, 0.15);
+            color: var(--danger);
+        }
+
+        .calendar-day.today {
+            background-color: rgba(72, 149, 239, 0.15);
+            border: 1px solid var(--accent);
+        }
+
+        .calendar-day.today .day-number {
+            color: var(--accent);
+        }
+
+        .calendar-day.selected {
+            background-color: rgba(0, 255, 242, 0.15);
+            border: 1px solid var(--primary);
+        }
+
+        /* Charts Container */
+        .charts-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .call-link {
+    color: var(--light-text);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    background-color: rgba(76, 201, 240, 0.1);
+    transition: all 0.3s ease;
+}
+
+.call-link:hover {
+    background-color: rgba(76, 201, 240, 0.3);
+    text-decoration: none;
+}
+
+.call-link i {
+    font-size: 0.9em;
+}
+
+        @media (max-width: 992px) {
+            .charts-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .chart-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 
+                0 10px 35px rgba(0, 0, 0, 0.15),
+                0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+                0 10px 20px rgba(255, 255, 255, 0.15) inset;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            color: white;
+            margin-top: 29px;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .chart-placeholder {
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, rgba(31, 41, 55, 0.5), rgba(31, 41, 55, 0.7));
+            border-radius: 8px;
+            color: var(--muted-text);
+            font-weight: 500;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(67, 97, 238, 0.2);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s ease-in-out infinite;
+            margin: 2rem auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 9999;
+            transform: translateX(200%);
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            max-width: 300px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .notification-close {
+            margin-left: 15px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            padding: 0 5px;
+        }
+
+        .notification-close:hover {
+            opacity: 0.8;
+        }
+
+        /* Span Tag */
+.nav-menu .nav-item span{
+ transform:translatex(0px) translatey(0px);
+}
+
+/* Card */
+#bookingsSection .card:nth-child(5){
+ padding-top:25px;
+ margin-top:30px;
+}
+
+/* Card */
+#calendarSection .card:nth-child(5){
+ margin-top:22px;
+}
+
+/* Card */
+#reportsSection .card{
+ margin-top:31px;
+}
+
+
+
+.error-message {
+            color: var(--danger);
+            background-color: rgba(247, 37, 133, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+
+        /* Success Message */
+        .success-message {
+            color: var(--success);
+            background-color: rgba(76, 201, 240, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .admin-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 90%;
+                align-self: center;
+                padding: 0.2rem;
+                position: fixed;
+                bottom: 0;
+                top: auto;
+                height: 50px;
+                z-index: 1000;
+                margin-bottom: 6px;
+                box-shadow: 0 -5px 15px rgba(0,0,0,0.1);
+                transform:translatex(0px) translatey(0px);
+                border-radius: 18px;
+
+            }
+            
+            .sidebar-header {
+                display: none;
+            }
+            
+            .nav-menu {
+                display: flex;
+                overflow-x: auto;
+                padding-bottom: 0;
+                justify-content: space-around;
+                gap: 0.5rem;
+            }
+            
+            .nav-item {
+                margin-bottom: 0;
+                flex: 1;
+                min-width: auto;
+            }
+            
+            .nav-link {
+                padding: 0.75rem 0.5rem;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                font-size: 0rem;
+                border-radius: 8px;
+            }
+            
+            .nav-link i {
+                margin-right: 0;
+                margin-bottom: 0.3rem;
+                font-size: 1.2rem;
+            }
+            
+            .main-content {
+                padding: 1rem;
+                margin-bottom: 70px; /* Space for fixed sidebar */
+            }
+            
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .admin-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            /* Card */
+#calendarSection .card{
+ padding-left:15px;
+ padding-right:9px;
+}
+
+/* Label */
+#reportsSection .col:nth-child(2) label{
+ transform:translatex(0px) translatey(-31px);
+}
+
+/* Report date */
+#reportDate{
+ transform:translatex(0px) translatey(-30px);
+}
+
+/* Button */
+#applyReportFilters{
+ transform:translatex(-72px) translatey(-52px);
+}
+
+/* Card */
+#reportsSection .card:nth-child(4){
+ height:353px;
+ padding-top:24px;
+}
+
+/* Chart card */
+#reportsSection .chart-card{
+ padding-left:18px;
+ padding-right:16px;
+}
+
+/* Chart card */
+.admin-container .main-content #reportsSection .chart-card{
+ width:99% !important;
+}
+
+/* Card */
+#reportsSection .card:nth-child(6){
+ padding-left:11px;
+ padding-right:18px;
+}
+
+/* Label */
+#bookingsSection .col:nth-child(2) label{
+ transform:translatex(0px) translatey(-31px);
+}
+
+/* Filter name */
+#filterName{
+ transform:translatex(0px) translatey(-31px);
+}
+
+/* Label */
+#bookingsSection .col:nth-child(3) label{
+ transform:translatex(3px) translatey(-63px);
+ position:relative;
+ left:-1px;
+}
+
+/* Filter mobile */
+#filterMobile{
+ transform:translatex(3px) translatey(-63px);
+}
+
+/* Label */
+#bookingsSection .col:nth-child(4) label{
+ transform:translatex(0px) translatey(-79px);
+ position:relative;
+ top:-15px;
+}
+
+/* Filter status */
+#filterStatus{
+ transform:translatex(0px) translatey(-100px);
+}
+
+/* Button */
+#applyFilters{
+ transform:translatex(-10px) translatey(-107px);
+}
+
+/* Button */
+#resetFilters{
+ transform:translatex(-6px) translatey(-107px);
+}
+
+/* Card */
+#bookingsSection .card:nth-child(4){
+ padding-bottom:0px;
+  padding-left:19px;
+ padding-right:16px;
+}
+
+/* Card */
+#bookingsSection .card:nth-child(5){
+ padding-left:19px;
+ padding-right:16px;
+}
+
+
+
+
+
+
+
+
+            
+            .btn {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.8rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+            
+            .stat-card {
+                padding: 1rem;
+            }
+            
+            .stat-value {
+                font-size: 1.5rem;
+            }
+            
+            .charts-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                margin: 0;
+            }
+            
+            .col {
+                padding: 0;
+                margin-bottom: 1rem;
+            }
+            
+            .calendar-day-header {
+                padding: 0.3rem;
+                font-size: 0.7rem;
+            }
+            
+            .calendar-day {
+                min-height: 60px;
+                padding: 0.3rem;
+            }
+            
+            .day-number {
+                font-size: 0.8rem;
+                margin-bottom: 0.2rem;
+            }
+            
+            .day-event {
+                font-size: 0.6rem;
+                padding: 0.1rem 0.2rem;
+            }
+
+            /* Table Data */
+#recentBookingsTable tr td{
+ margin-left:0px;
+ margin-right:0px;
+}
+
+/* Table Data */
+.admin-container .main-content #dashboardSection .card .table-responsive #recentBookingsTable tbody tr td{
+ width:36px !important;
+}
+
+/* Card */
+#dashboardSection .card{
+ padding-left:10px;
+ padding-right:10px;
+}
+
+
+            
+            .modal-content {
+                width: 95%;
+            }
+            
+            table {
+                font-size: 0.8rem;
+            }
+            
+            th, td {
+                padding: 0.5rem;
+            }
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--dark-card);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            z-index: 100;
+        }
+
+        .theme-toggle i {
+            font-size: 1.2rem;
+            color: var(--warning);
+        }
+
+        /* Dark Mode Specific Adjustments */
+        .dark-mode .stat-card {
+            background-color: rgba(31, 41, 55, 0.7);
+        }
+
+        .toggle-past-bookings {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 1000;
+        background: rgba(0, 100, 194, 0.575); /* Default blue color */
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        font-size: 1.2rem;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(20px);
+    }
+
+    .toggle-past-bookings.visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    /* Add red state for when showing past bookings */
+    .toggle-past-bookings.showing-past {
+        background: rgba(167, 1, 1, 0.534); /* Red color */
+    }
+
+    .toggle-past-bookings:hover {
+        transform: translateY(-3px) !important;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    .toggle-past-bookings i {
+        transition: transform 0.3s ease;
+    }
+
+    .toggle-past-bookings.active i {
+        transform: rotate(180deg);
+    }
+
+    @media (max-width: 768px) {
+        .toggle-past-bookings {
+            width: 50px;
+            height: 50px;
+            bottom: 80px; /* Adjusted to not interfere with mobile menu */
+            right: 20px;
+        }
+    }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-basketball-ball"></i>
+                    <span>Synergy Sports</span>
+                </div>
+                <div class="admin-email" id="adminEmail">admin@synergy.com</div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" data-section="dashboard">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span class="nav-text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-section="bookings">
+                        <i class="fas fa-calendar-check"></i>
+                        <span class="nav-text">Bookings</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-section="calendar">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span class="nav-text">Calendar</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-section="reports">
+                        <i class="fas fa-chart-bar"></i>
+                        <span class="nav-text">Reports</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+    <a href="./postsadmin.html" class="nav-link external-link">
+        <i class="fas fa-plus-circle"></i>
+        <span class="nav-text">New Post</span>
+    </a>
+</li>
+
+                
+            </ul>
+        </div>
+
+
+        
+<audio id="notificationSound" preload="auto">
+  <source src="alert.mp3" type="audio/mpeg">
+  <source src="alert.mp3" type="audio/ogg">
+  Your browser does not support the audio element.
+</audio>
+<button class="toggle-past-bookings" id="togglePastBookings">
+    <i class="fas fa-history"></i>
+</button>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard Section -->
+            <div class="content-section" id="dashboardSection">
+                <div class="header">
+                    <h1 class="page-title">Dashboard</h1>
+                    <div class="admin-actions">
+                        <button class="btn btn-primary" id="refreshDashboard">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="error-message" id="dashboardError"></div>
+                <div class="success-message" id="dashboardSuccess"></div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon bookings">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-value" id="todayBookings">0</div>
+                        <div class="stat-label">Today's Bookings</div>
+                    </div>
+                    
+                    
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon customers">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-value" id="totalCustomers">0</div>
+                        <div class="stat-label">Total Customers</div>
+                    </div>
+                    
+                    
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Recent Bookings</h2>
+                        <button class="btn btn-primary btn-sm" id="viewAllBookings">
+                            <i class="fas fa-list"></i> View All
+                        </button>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table id="recentBookingsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Date</th>
+                                    <th>Time Slot</th>
+                                    <th>Mobile</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Recent bookings will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <h2 class="card-title">Bookings This Week</h2>
+                        <canvas id="weeklyBookingsChart" height="300"></canvas>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <h2 class="card-title">Peak Hours</h2>
+                        <canvas id="peakHoursChart" height="300"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bookings Section -->
+            <div class="content-section" id="bookingsSection" style="display: none;">
+                <div class="header">
+                    <h1 class="page-title">Manage Bookings</h1>
+                    <div class="admin-actions">
+                        <button class="btn btn-primary" id="addBookingBtn">
+                            <i class="fas fa-plus"></i> Add Booking
+                        </button>
+                        <button class="btn btn-success" id="exportBookingsBtn">
+                            <i class="fas fa-file-export"></i> Export
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="error-message" id="bookingsError"></div>
+                <div class="success-message" id="bookingsSuccess"></div>
+                
+                
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">All Bookings</h2>
+                        <div id="bookingsCount">0 bookings found</div>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table id="allBookingsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Date</th>
+                                    <th>Time Slot</th>
+                                    <th>Mobile</th>
+                                    <th>Booked On</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- All bookings will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="card-footer" style="padding: 1rem; text-align: center;">
+                        <button class="btn btn-primary" id="loadMoreBookings" style="display: none;">
+                            <i class="fas fa-spinner"></i> Load More
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Calendar Section -->
+            <div class="content-section" id="calendarSection" style="display: none;">
+                <div class="header">
+                    <h1 class="page-title">Booking Calendar</h1>
+                    <div class="admin-actions">
+                        <button class="btn btn-primary" id="prevMonth">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="btn btn-primary" id="nextMonth">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <button class="btn btn-success" id="todayBtn">
+                            Today
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="error-message" id="calendarError"></div>
+                <div class="success-message" id="calendarSuccess"></div>
+                
+                <div class="card">
+                    <div class="calendar-container">
+                        <div class="calendar-header">
+                            <h2 class="calendar-title" id="calendarMonthYear">July 2025</h2>
+                            <div class="calendar-nav">
+                                <button class="btn btn-primary btn-sm" id="calendarViewDay">
+                                    Day
+                                </button>
+                                <button class="btn btn-primary btn-sm" id="calendarViewWeek">
+                                    Week
+                                </button>
+                                <button class="btn btn-primary btn-sm active" id="calendarViewMonth">
+                                    Month
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="calendar-grid" id="calendarDaysHeader">
+                            <div class="calendar-day-header">Sun</div>
+                            <div class="calendar-day-header">Mon</div>
+                            <div class="calendar-day-header">Tue</div>
+                            <div class="calendar-day-header">Wed</div>
+                            <div class="calendar-day-header">Thu</div>
+                            <div class="calendar-day-header">Fri</div>
+                            <div class="calendar-day-header">Sat</div>
+                        </div>
+                        
+                        <div class="calendar-grid" id="calendarDays">
+                            <!-- Calendar days will be generated here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Day View - <span id="dayViewDate">July 15, 2025</span></h2>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table id="dayViewTable">
+                            <thead>
+                                <tr>
+                                    <th>Time Slot</th>
+                                    <th>Customer</th>
+                                    <th>Mobile</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Day view bookings will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Reports Section -->
+            <div class="content-section" id="reportsSection" style="display: none;">
+                <div class="header">
+                    <h1 class="page-title">Reports & Analytics</h1>
+                    <div class="admin-actions">
+                        <button class="btn btn-primary" id="generateReport">
+                            <i class="fas fa-file-pdf"></i> Generate PDF
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="error-message" id="reportsError"></div>
+                <div class="success-message" id="reportsSuccess"></div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Report Filters</h2>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="reportType">Report Type</label>
+                                <select id="reportType" class="form-control">
+                                    <option value="daily">Daily Bookings</option>
+                                    <option value="weekly">Weekly Summary</option>
+                                    <option value="monthly">Monthly Summary</option>
+                                    <option value="custom">Custom Range</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="reportDate">Date</label>
+                                <input type="date" id="reportDate" class="form-control">
+                            </div>
+                        </div>
+                        <div class="col" id="reportStartDateCol" style="display: none;">
+                            <div class="form-group">
+                                <label for="reportStartDate">Start Date</label>
+                                <input type="date" id="reportStartDate" class="form-control">
+                            </div>
+                        </div>
+                        <div class="col" id="reportEndDateCol" style="display: none;">
+                            <div class="form-group">
+                                <label for="reportEndDate">End Date</label>
+                                <input type="date" id="reportEndDate" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" style="text-align: right;">
+                        <button class="btn btn-primary" id="applyReportFilters">
+                            <i class="fas fa-filter"></i> Generate Report
+                        </button>
+                    </div>
+                </div>
+                
+                
+                    <div class="chart-card">
+                        <h2 class="card-title">Bookings Trend</h2>
+                        <canvas id="bookingsTrendChart" height="100"></canvas>
+                    </div>
+                    
+                    
+                    
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Report Data</h2>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table id="reportDataTable">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Bookings</th>
+                                    <th>Revenue</th>
+                                    <th>Utilization</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Report data will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            
+    
+    <!-- Add/Edit Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalBookingTitle">Add New Booking</h3>
+                <button class="close">&times;</button>
+            </div>
+            <!-- Inside the booking modal form in your admin.html file -->
+<div class="modal-body">
+    <form id="bookingModalForm">
+        <input type="hidden" id="bookingId">
+        <div class="form-row">
+            <div class="col">
+                <div class="form-group">
+                    <label for="modalName">Name *</label>
+                    <input type="text" id="modalName" class="form-control" required>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-group">
+                    <label for="modalMobile">Mobile *</label>
+                    <input type="tel" id="modalMobile" class="form-control" required pattern="[0-9]{10}">
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <div class="col">
+                <div class="form-group">
+                    <label for="modalDate">Date *</label>
+                    <input type="date" id="modalDate" class="form-control" required>
+                </div>
+            </div>
+            <div class="col">
+                <!-- Update the modalTimeSlot select element in the booking modal -->
+<div class="form-group">
+    <label for="modalTimeSlot">Time Slot *</label>
+    <select id="modalTimeSlot" class="form-control" required>
+        <option value="">Select Time Slot</option>
+        <!-- Time slots will be populated by JavaScript -->
+    </select>
+</div>
+            </div>
+        </div>
+
+        <!-- Add this new form group for booking type -->
+        <div class="form-group">
+            <label for="modalType">Booking Type *</label>
+            <select id="modalType" class="form-control" required>
+                <option value="normal">Hard ball one turf (1000/= to 1200/=)</option>
+                <option value="fullnet">Full Net Day Time (1750/=) Night Time (2500/=)</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="modalNotes">Notes</label>
+            <textarea id="modalNotes" class="form-control" rows="3"></textarea>
+        </div>
+    </form>
+</div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" id="deleteBookingBtn" style="display: none;">
+                    <i class="fas fa-trash"></i> Delete
+                </button>
+                <button class="btn btn-secondary close">
+                    Cancel
+                </button>
+                <button class="btn btn-primary" id="saveBookingBtn">
+                    <i class="fas fa-save"></i> Save Booking
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Confirmation Modal -->
+    <div class="modal" id="confirmModal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h3 class="modal-title" id="confirmModalTitle">Confirm Action</h3>
+                <button class="close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmModalMessage">Are you sure you want to perform this action?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary close">
+                    Cancel
+                </button>
+                <button class="btn btn-danger" id="confirmActionBtn">
+                    Confirm
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <script>
+document.querySelectorAll(".external-link").forEach(link => {
+    link.addEventListener("click", function(e) {
+        e.preventDefault();
+        window.location.href = this.getAttribute("href");
+    });
+});
+</script>
+
+    <script type="module">
+        import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+        // Initialize Supabase
+        const supabaseUrl = 'https://pjizlsqsoabenusktozx.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBqaXpsc3Fzb2FiZW51c2t0b3p4Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1MzMxNTMwMywiZXhwIjoyMDY4ODkxMzAzfQ.kh2A_0Yed1Ib9SVnyGBYY4prMxPz_DDPgRUczWGMXt0';
+        const supabase = createClient(supabaseUrl, supabaseKey);
+
+        // DOM elements
+        const navLinks = document.querySelectorAll('.nav-link');
+        const contentSections = document.querySelectorAll('.content-section');
+        
+        const adminEmail = document.getElementById('adminEmail');
+        
+        // Dashboard elements
+        const refreshDashboardBtn = document.getElementById('refreshDashboard');
+        const todayBookingsEl = document.getElementById('todayBookings');
+        const monthRevenueEl = document.getElementById('monthRevenue');
+        const totalCustomersEl = document.getElementById('totalCustomers');
+        const availabilityRateEl = document.getElementById('availabilityRate');
+        const recentBookingsTable = document.getElementById('recentBookingsTable').getElementsByTagName('tbody')[0];
+        const viewAllBookingsBtn = document.getElementById('viewAllBookings');
+        
+        // Bookings elements
+        const addBookingBtn = document.getElementById('addBookingBtn');
+        const exportBookingsBtn = document.getElementById('exportBookingsBtn');
+        const filterDate = document.getElementById('filterDate');
+        const filterName = document.getElementById('filterName');
+        const filterMobile = document.getElementById('filterMobile');
+        const filterStatus = document.getElementById('filterStatus');
+        const applyFiltersBtn = document.getElementById('applyFilters');
+        const resetFiltersBtn = document.getElementById('resetFilters');
+        const allBookingsTable = document.getElementById('allBookingsTable').getElementsByTagName('tbody')[0];
+        const bookingsCount = document.getElementById('bookingsCount');
+        const loadMoreBookingsBtn = document.getElementById('loadMoreBookings');
+        
+        // Calendar elements
+        const prevMonthBtn = document.getElementById('prevMonth');
+        const nextMonthBtn = document.getElementById('nextMonth');
+        const todayBtn = document.getElementById('todayBtn');
+        const calendarMonthYear = document.getElementById('calendarMonthYear');
+        const calendarDays = document.getElementById('calendarDays');
+        const calendarViewDayBtn = document.getElementById('calendarViewDay');
+        const calendarViewWeekBtn = document.getElementById('calendarViewWeek');
+        const calendarViewMonthBtn = document.getElementById('calendarViewMonth');
+        const dayViewDate = document.getElementById('dayViewDate');
+        const dayViewTable = document.getElementById('dayViewTable').getElementsByTagName('tbody')[0];
+        
+        // Reports elements
+        const reportType = document.getElementById('reportType');
+        const reportDate = document.getElementById('reportDate');
+        const reportStartDate = document.getElementById('reportStartDate');
+        const reportEndDate = document.getElementById('reportEndDate');
+        const reportStartDateCol = document.getElementById('reportStartDateCol');
+        const reportEndDateCol = document.getElementById('reportEndDateCol');
+        const applyReportFiltersBtn = document.getElementById('applyReportFilters');
+        const reportDataTable = document.getElementById('reportDataTable').getElementsByTagName('tbody')[0];
+        const generateReportBtn = document.getElementById('generateReport');
+        
+       
+        
+        // Modal elements
+        const bookingModal = document.getElementById('bookingModal');
+        const modalBookingTitle = document.getElementById('modalBookingTitle');
+        const bookingIdInput = document.getElementById('bookingId');
+        const modalName = document.getElementById('modalName');
+        const modalType = document.getElementById('modalType');
+        const modalMobile = document.getElementById('modalMobile');
+        const modalDate = document.getElementById('modalDate');
+        const modalTimeSlot = document.getElementById('modalTimeSlot');
+        const modalNotes = document.getElementById('modalNotes');
+        const saveBookingBtn = document.getElementById('saveBookingBtn');
+        const deleteBookingBtn = document.getElementById('deleteBookingBtn');
+        const closeModalBtns = document.querySelectorAll('.close');
+        
+        const confirmModal = document.getElementById('confirmModal');
+        const confirmModalTitle = document.getElementById('confirmModalTitle');
+        const confirmModalMessage = document.getElementById('confirmModalMessage');
+        const confirmActionBtn = document.getElementById('confirmActionBtn');
+        
+        // Track if user has interacted with page (required for audio)
+let userInteracted = false;
+document.addEventListener('click', () => {
+    userInteracted = true;
+    window.userInteracted = true;
+}, { once: true });
+
+
+        // Charts
+        let weeklyBookingsChart;
+        let peakHoursChart;
+        let bookingsTrendChart;
+        
+        // Global variables
+        let currentAdmin = {
+            id: 1,
+            name: 'Admin User',
+            email: 'contactsynergyservices@gmail.com'
+        };
+        
+        let currentPage = 1;
+        let currentCalendarDate = new Date();
+        let selectedBookingId = null;
+        let selectedDateForDayView = new Date();
+        let showPastBookings = false;
+        
+        
+        
+        // Initialize the admin dashboard
+// Update the initAdminDashboard function
+const initAdminDashboard = () => {
+    // Set admin email
+    adminEmail.textContent = currentAdmin.email;
+    
+    // Load dashboard data
+    loadDashboardData();
+    
+    initAutoRefresh();
+    
+    // Load recent bookings
+    loadRecentBookings();
+    
+    // Initialize charts
+    initCharts();
+    
+    // Set up event listeners
+    setupEventListeners();
+    
+    // Initialize date pickers
+    flatpickr('#modalDate', {
+        minDate: 'today',
+        dateFormat: 'Y-m-d'
+    });
+    
+    flatpickr('#filterDate', {
+        dateFormat: 'Y-m-d'
+    });
+    
+    flatpickr('#reportDate', {
+        dateFormat: 'Y-m-d'
+    });
+    
+    flatpickr('#reportStartDate', {
+        dateFormat: 'Y-m-d'
+    });
+    
+    flatpickr('#reportEndDate', {
+        dateFormat: 'Y-m-d'
+    });
+    
+    // Generate time slots for modal
+    generateTimeSlotsForModal();
+    setupCustomDurationFields(); // Add this line
+    
+    // Render calendar
+    renderCalendar();
+};
+        
+        // Set up event listeners
+        const setupEventListeners = () => {
+            // Navigation links
+            navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            // Remove active class from all links
+            navLinks.forEach(l => l.classList.remove('active'));
+            
+            // Add active class to clicked link
+            link.classList.add('active');
+            
+            // Hide all sections
+            contentSections.forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Show selected section
+            const sectionId = link.getAttribute('data-section') + 'Section';
+            document.getElementById(sectionId).style.display = 'block';
+            
+            // Show/hide the toggle button based on section
+            const toggleBtn = document.getElementById('togglePastBookings');
+            if (toggleBtn) {
+                if (link.getAttribute('data-section') === 'bookings') {
+                    toggleBtn.classList.add('visible');
+                } else {
+                    toggleBtn.classList.remove('visible');
+                    // Reset to upcoming bookings when leaving the section
+                    if (showPastBookings) {
+                        showPastBookings = false;
+                        toggleBtn.classList.remove('active');
+                    }
+                }
+            }
+            
+            // Load data for the section
+            switch(link.getAttribute('data-section')) {
+                case 'dashboard':
+                    loadDashboardData();
+                    break;
+                case 'bookings':
+                    loadAllBookings();
+                    break;
+                case 'calendar':
+                    renderCalendar();
+                    break;
+                case 'reports':
+                    loadReportsData();
+                    break;
+            }
+        });
+    });
+            
+            // Dashboard refresh
+            refreshDashboardBtn.addEventListener('click', loadDashboardData);
+            
+            // View all bookings button
+            viewAllBookingsBtn.addEventListener('click', () => {
+                // Switch to bookings section
+                navLinks.forEach(l => l.classList.remove('active'));
+                document.querySelector('.nav-link[data-section="bookings"]').classList.add('active');
+                
+                contentSections.forEach(section => {
+                    section.style.display = 'none';
+                });
+                document.getElementById('bookingsSection').style.display = 'block';
+                
+                // Load all bookings
+                loadAllBookings();
+            });
+            
+            initializeReportDatePickers();
+            
+            // Add booking button
+            addBookingBtn.addEventListener('click', () => {
+                openBookingModal();
+            });
+            
+            // Export bookings button
+            exportBookingsBtn.addEventListener('click', exportBookings);
+            
+            
+            
+           
+            
+            // Load more bookings button
+            loadMoreBookingsBtn.addEventListener('click', () => {
+                currentPage++;
+                loadAllBookings(true);
+            });
+            
+            // Calendar navigation
+            prevMonthBtn.addEventListener('click', () => {
+                currentCalendarDate.setMonth(currentCalendarDate.getMonth() - 1);
+                renderCalendar();
+            });
+            
+            nextMonthBtn.addEventListener('click', () => {
+                currentCalendarDate.setMonth(currentCalendarDate.getMonth() + 1);
+                renderCalendar();
+            });
+            
+            todayBtn.addEventListener('click', () => {
+                currentCalendarDate = new Date();
+                renderCalendar();
+            });
+            
+            // Calendar view buttons
+            calendarViewDayBtn.addEventListener('click', () => {
+                calendarViewDayBtn.classList.add('active');
+                calendarViewWeekBtn.classList.remove('active');
+                calendarViewMonthBtn.classList.remove('active');
+                // In a complete implementation, you would switch to day view
+            });
+            
+            calendarViewWeekBtn.addEventListener('click', () => {
+                calendarViewDayBtn.classList.remove('active');
+                calendarViewWeekBtn.classList.add('active');
+                calendarViewMonthBtn.classList.remove('active');
+                // In a complete implementation, you would switch to week view
+            });
+            
+            calendarViewMonthBtn.addEventListener('click', () => {
+                calendarViewDayBtn.classList.remove('active');
+                calendarViewWeekBtn.classList.remove('active');
+                calendarViewMonthBtn.classList.add('active');
+                // In a complete implementation, you would switch to month view
+            });
+            
+            // Report type change
+            reportType.addEventListener('change', () => {
+                if (reportType.value === 'custom') {
+                    reportStartDateCol.style.display = 'block';
+                    reportEndDateCol.style.display = 'block';
+                    reportDate.style.display = 'none';
+                } else {
+                    reportStartDateCol.style.display = 'none';
+                    reportEndDateCol.style.display = 'none';
+                    reportDate.style.display = 'block';
+                    
+                    // Set appropriate default date based on report type
+                    const today = new Date();
+                    const formattedToday = today.toISOString().split('T')[0];
+                    
+                    if (reportType.value === 'daily') {
+                        reportDate.value = formattedToday;
+                    } else if (reportType.value === 'weekly') {
+                        const startOfWeek = new Date(today);
+                        startOfWeek.setDate(today.getDate() - today.getDay());
+                        reportDate.value = startOfWeek.toISOString().split('T')[0];
+                    } else if (reportType.value === 'monthly') {
+                        const startOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+                        reportDate.value = startOfMonth.toISOString().split('T')[0];
+                    }
+                }
+            });
+            
+            // Apply report filters
+            applyReportFiltersBtn.addEventListener('click', loadReportsData);
+            
+            // Generate report button
+            generateReportBtn.addEventListener('click', generatePDFReport);
+            
+           
+            
+            // Modal buttons
+            saveBookingBtn.addEventListener('click', saveBooking);
+            deleteBookingBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                confirmDeleteBooking(bookingIdInput.value, e);
+            });
+            
+            // Close modal buttons
+            closeModalBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    bookingModal.classList.remove('show');
+                    confirmModal.classList.remove('show');
+                });
+            });
+            
+            // Confirm action button
+            confirmActionBtn.addEventListener('click', executeConfirmedAction);
+            
+            // Click outside modal to close
+            window.addEventListener('click', (e) => {
+                if (e.target === bookingModal) {
+                    bookingModal.classList.remove('show');
+                }
+                if (e.target === confirmModal) {
+                    confirmModal.classList.remove('show');
+                }
+            });
+        };
+
+        // Global variable to track last booking ID
+let lastBookingId = null;
+
+// Function to show notification
+ const playNotificationSound = () => {
+    try {
+        const sound = document.getElementById('notificationSound');
+        sound.currentTime = 0; // Reset to start
+        sound.volume = 0.3; // Reasonable volume level
+        
+        // Play with error handling
+        const playPromise = sound.play();
+        
+        if (playPromise !== undefined) {
+            playPromise.catch(error => {
+                console.log('Audio playback prevented:', error);
+                // Fallback: Show message that sound was blocked
+                const notification = document.querySelector('.notification');
+                if (notification) {
+                    const span = notification.querySelector('span');
+                    if (span) {
+                        span.textContent += ' (sound blocked)';
+                    }
+                }
+            });
+        }
+    } catch (error) {
+        console.error('Error playing sound:', error);
+    }
+};
+// Function to show notification
+const showNotification = (message) => {
+    const notification = document.createElement('div');
+    notification.className = 'notification';
+    notification.innerHTML = `
+        <i class="fas fa-bell"></i>
+        <span>${message}</span>
+        <button class="notification-close">&times;</button>
+    `;
+    document.body.appendChild(notification);
+    
+    // Show notification
+    setTimeout(() => {
+        notification.classList.add('show');
+    }, 100);
+    
+    // Add click event to close button
+    const closeBtn = notification.querySelector('.notification-close');
+    closeBtn.addEventListener('click', () => {
+        notification.classList.remove('show');
+        setTimeout(() => {
+            notification.remove();
+        }, 300);
+    });
+    
+    // Play sound only if user has interacted with page
+    if (window.userInteracted) {
+        playNotificationSound();
+    }
+    
+    
+};
+
+// Function to check for new bookings
+const checkForNewBookings = async () => {
+    try {
+        // Get the most recent booking
+        const { data: bookings, error } = await supabase
+            .from('bookings')
+            .select('*')
+            .order('created_at', { ascending: false })
+            .limit(1);
+        
+        if (error) throw error;
+        
+        if (bookings.length > 0) {
+            const latestBooking = bookings[0];
+            
+            // If this is the first check, just store the ID
+            if (lastBookingId === null) {
+                lastBookingId = latestBooking.id;
+                return;
+            }
+            
+            // If there's a new booking
+            if (latestBooking.id !== lastBookingId) {
+                lastBookingId = latestBooking.id;
+                
+                // Format the booking time
+                const bookingTime = new Date(latestBooking.created_at).toLocaleTimeString();
+                
+                // Show notification
+                showNotification(`New booking from ${latestBooking.name} at ${bookingTime}`);
+                
+                // Refresh dashboard if on dashboard
+                if (document.getElementById('dashboardSection').style.display === 'block') {
+                    loadDashboardData();
+                }
+                
+                // Refresh bookings if on bookings page
+                if (document.getElementById('bookingsSection').style.display === 'block') {
+                    loadAllBookings();
+                }
+                
+                // Refresh calendar if on calendar page
+                if (document.getElementById('calendarSection').style.display === 'block') {
+                    renderCalendar();
+                }
+            }
+        }
+    } catch (error) {
+        console.error('Error checking for new bookings:', error);
+    }
+};
+
+// Initialize auto-refresh
+const initAutoRefresh = () => {
+    // Initial check
+    checkForNewBookings();
+    
+    // Set up interval for checking every 5 seconds
+    setInterval(checkForNewBookings, 5000);
+};
+        
+       
+        
+        // Load dashboard data
+        const loadDashboardData = async () => {
+    try {
+        // Show loading state
+        refreshDashboardBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+        
+        // Get today's bookings count
+        const today = new Date().toISOString().split('T')[0];
+        const { count: todayBookings } = await supabase
+            .from('bookings')
+            .select('*', { count: 'exact', head: true })
+            .eq('booking_date', today);
+        
+        todayBookingsEl.textContent = todayBookings || 0;
+        
+        
+        
+        // Get total unique customers
+        const { count: uniqueCustomers } = await supabase
+            .from('bookings')
+            .select('mobile', { count: 'exact', head: true })
+            .not('mobile', 'is', null);
+        
+        totalCustomersEl.textContent = uniqueCustomers || 0;
+        
+        // Load recent bookings
+        loadRecentBookings();
+        
+        // Load chart data
+        loadWeeklyBookingsData();
+        loadPeakHoursData();
+        
+        // Reset button
+        refreshDashboardBtn.innerHTML = '<i class="fas fa-sync-alt"></i> Refresh';
+        
+        // Show success message
+        showSuccessMessage('dashboardSuccess', 'Dashboard data refreshed successfully');
+    } catch (error) {
+        console.error('Error loading dashboard data:', error);
+        showErrorMessage('dashboardError', 'Failed to load dashboard data');
+        refreshDashboardBtn.innerHTML = '<i class="fas fa-sync-alt"></i> Refresh';
+    }
+};
+        
+        // Load recent bookings
+        const loadRecentBookings = async () => {
+            try {
+                recentBookingsTable.innerHTML = '<tr><td colspan="6" class="text-center"><div class="spinner"></div></td></tr>';
+                
+                const { data, error } = await supabase
+                    .from('bookings')
+                    .select('*')
+                    .order('booking_date', { ascending: true })
+                    .order('start_time', { ascending: true })
+                    .limit(5);
+                
+                if (error) throw error;
+                
+                recentBookingsTable.innerHTML = '';
+                
+                if (data.length === 0) {
+                    recentBookingsTable.innerHTML = '<tr><td colspan="6" class="text-center">No recent bookings found</td></tr>';
+                    return;
+                }
+                
+                data.forEach(booking => {
+                    const row = recentBookingsTable.insertRow();
+                    
+                    // Format date
+                    const bookingDate = new Date(booking.booking_date);
+                    const formattedDate = bookingDate.toLocaleDateString('en-US', { 
+                        year: 'numeric', 
+                        month: 'short', 
+                        day: 'numeric' 
+                    });
+                    
+                    // Create cells
+                    row.insertCell(0).textContent = booking.id;
+                    row.insertCell(1).textContent = booking.name;
+                    row.insertCell(2).textContent = formattedDate;
+                    row.insertCell(3).textContent = `${booking.start_time} - ${booking.end_time}`;
+                    const mobileCell = row.insertCell(4);
+const callLink = document.createElement('a');
+callLink.href = `tel:${booking.mobile}`;
+callLink.innerHTML = `<i class="fas fa-phone"></i> ${booking.mobile}`;
+callLink.className = 'call-link';
+mobileCell.appendChild(callLink);
+                    
+                    // Actions cell
+                    const actionsCell = row.insertCell(5);
+                    actionsCell.style.whiteSpace = 'nowrap';
+                    
+                    const editBtn = document.createElement('button');
+                    editBtn.className = 'btn btn-warning btn-sm ml-1';
+                    editBtn.innerHTML = '<i class="fas fa-edit"></i>';
+                    editBtn.title = 'Edit';
+                    editBtn.addEventListener('click', () => editBooking(booking.id));
+                    actionsCell.appendChild(editBtn);
+                    
+                    const deleteBtn = document.createElement('button');
+                    deleteBtn.className = 'btn btn-danger btn-sm ml-1';
+                    deleteBtn.innerHTML = '<i class="fas fa-trash"></i>';
+                    deleteBtn.title = 'Delete';
+                    deleteBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        confirmDeleteBooking(booking.id, e);
+                    });
+                    actionsCell.appendChild(deleteBtn);
+                });
+            } catch (error) {
+                console.error('Error loading recent bookings:', error);
+                recentBookingsTable.innerHTML = '<tr><td colspan="6" class="text-center text-danger">Failed to load recent bookings</td></tr>';
+            }
+        };
+        
+        // Load all bookings with pagination
+        const loadAllBookings = async (append = false) => {
+        try {
+            if (!append) {
+                allBookingsTable.innerHTML = '<tr><td colspan="7" class="text-center"><div class="spinner"></div></td></tr>';
+                loadMoreBookingsBtn.style.display = 'none';
+            } else {
+                loadMoreBookingsBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+            }
+            
+            // Get today's date in YYYY-MM-DD format
+            const today = new Date().toISOString().split('T')[0];
+            
+            // Base query
+            let query = supabase
+                .from('bookings')
+                .select('*')
+                .order('booking_date', { ascending: true }) // Show upcoming first
+                .order('start_time', { ascending: true })
+                .range((currentPage - 1) * 20, currentPage * 20 - 1);
+            
+            // Filter by date - show upcoming by default
+            if (!showPastBookings) {
+                query = query.gte('booking_date', today);
+            }
+            
+            const { data, error, count } = await query;
+                    
+            if (error) throw error;
+                    
+            if (!append) {
+                allBookingsTable.innerHTML = '';
+            }
+            
+            if (data.length === 0 && !append) {
+                allBookingsTable.innerHTML = '<tr><td colspan="7" class="text-center">No bookings found</td></tr>';
+                bookingsCount.textContent = '0 bookings found';
+                return;
+            }
+                    
+            data.forEach(booking => {
+                const row = allBookingsTable.insertRow();
+                
+                // Format dates
+                const bookingDate = new Date(booking.booking_date);
+                const formattedDate = bookingDate.toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'short', 
+                    day: 'numeric' 
+                });
+                
+                const createdAt = new Date(booking.created_at);
+                const formattedCreatedAt = createdAt.toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'short', 
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                // Create cells
+                row.insertCell(0).textContent = booking.id;
+                row.insertCell(1).textContent = booking.name;
+                row.insertCell(2).textContent = formattedDate;
+                row.insertCell(3).textContent = `${booking.start_time} - ${booking.end_time}`;
+                const mobileCell = row.insertCell(4);
+                const callLink = document.createElement('a');
+                callLink.href = `tel:${booking.mobile}`;
+                callLink.innerHTML = `<i class="fas fa-phone"></i> ${booking.mobile}`;
+                callLink.className = 'call-link';
+                mobileCell.appendChild(callLink);
+                row.insertCell(5).textContent = formattedCreatedAt;
+                
+                // Actions cell
+                const actionsCell = row.insertCell(6);
+                actionsCell.style.whiteSpace = 'nowrap';
+                
+                const editBtn = document.createElement('button');
+                editBtn.className = 'btn btn-warning btn-sm ml-1';
+                editBtn.innerHTML = '<i class="fas fa-edit"></i>';
+                editBtn.title = 'Edit';
+                editBtn.addEventListener('click', () => editBooking(booking.id));
+                actionsCell.appendChild(editBtn);
+                
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'btn btn-danger btn-sm ml-1';
+                deleteBtn.innerHTML = '<i class="fas fa-trash"></i>';
+                deleteBtn.title = 'Delete';
+                deleteBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    confirmDeleteBooking(booking.id, e);
+                });
+                actionsCell.appendChild(deleteBtn);
+            });
+                    
+            // Update bookings count
+            const countText = showPastBookings ? 'All bookings' : 'Upcoming bookings';
+            bookingsCount.textContent = `${data.length} ${countText.toLowerCase()} found`;
+            
+            // Show/hide load more button
+            if (data.length === 20) {
+                loadMoreBookingsBtn.style.display = 'block';
+                loadMoreBookingsBtn.innerHTML = '<i class="fas fa-arrow-down"></i> Load More';
+            } else {
+                loadMoreBookingsBtn.style.display = 'none';
+            }
+                    
+            // Show success message if not appending
+            if (!append) {
+                showSuccessMessage('bookingsSuccess', 'Bookings loaded successfully');
+            }
+        } catch (error) {
+            console.error('Error loading bookings:', error);
+            if (!append) {
+                allBookingsTable.innerHTML = '<tr><td colspan="7" class="text-center text-danger">Failed to load bookings</td></tr>';
+            }
+            showErrorMessage('bookingsError', 'Failed to load bookings');
+            loadMoreBookingsBtn.style.display = 'none';
+        }
+    };
+        
+        // Render calendar
+        const renderCalendar = async () => {
+            try {
+                calendarDays.innerHTML = '<div class="spinner"></div>';
+                
+                // Set month/year title
+                const options = { year: 'numeric', month: 'long' };
+                calendarMonthYear.textContent = currentCalendarDate.toLocaleDateString('en-US', options);
+                
+                // Get first and last day of month (local timezone)
+                const firstDay = new Date(currentCalendarDate.getFullYear(), currentCalendarDate.getMonth(), 1);
+                const lastDay = new Date(currentCalendarDate.getFullYear(), currentCalendarDate.getMonth() + 1, 0);
+                
+                // Format dates for Supabase query without timezone conversion
+                const firstDayStr = `${firstDay.getFullYear()}-${(firstDay.getMonth()+1).toString().padStart(2, '0')}-${firstDay.getDate().toString().padStart(2, '0')}`;
+                const lastDayStr = `${lastDay.getFullYear()}-${(lastDay.getMonth()+1).toString().padStart(2, '0')}-${lastDay.getDate().toString().padStart(2, '0')}`;
+                
+                // Get bookings for the month
+                const { data: bookings, error } = await supabase
+                    .from('bookings')
+                    .select('*')
+                    .gte('booking_date', firstDayStr)
+                    .lte('booking_date', lastDayStr);
+                
+                if (error) throw error;
+                
+                // Group bookings by date
+                const bookingsByDate = {};
+                bookings.forEach(booking => {
+                    if (!bookingsByDate[booking.booking_date]) {
+                        bookingsByDate[booking.booking_date] = [];
+                    }
+                    bookingsByDate[booking.booking_date].push(booking);
+                });
+                
+                // Get starting day of week (0 = Sunday, 6 = Saturday)
+                const startDay = firstDay.getDay();
+                
+                // Get total days in month
+                const totalDays = lastDay.getDate();
+                
+                // Create calendar grid
+                calendarDays.innerHTML = '';
+                
+                // Add empty cells for days before the first day of the month
+                for (let i = 0; i < startDay; i++) {
+                    const emptyCell = document.createElement('div');
+                    emptyCell.className = 'calendar-day empty';
+                    calendarDays.appendChild(emptyCell);
+                }
+                
+                // Add cells for each day of the month
+                const today = new Date();
+                const currentMonth = currentCalendarDate.getMonth();
+                const currentYear = currentCalendarDate.getFullYear();
+                
+                for (let day = 1; day <= totalDays; day++) {
+                    const date = new Date(currentYear, currentMonth, day);
+                    // Format date as YYYY-MM-DD without timezone conversion
+                    const dateString = `${currentYear}-${(currentMonth+1).toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
+                    const isToday = date.getDate() === today.getDate() && 
+                                   date.getMonth() === today.getMonth() && 
+                                   date.getFullYear() === today.getFullYear();
+                    
+                    const dayCell = document.createElement('div');
+                    dayCell.className = `calendar-day ${isToday ? 'today' : ''}`;
+                    
+                    // Day number
+                    const dayNumber = document.createElement('div');
+                    dayNumber.className = 'day-number';
+                    dayNumber.textContent = day;
+                    dayCell.appendChild(dayNumber);
+                    
+                    // Events list
+                    const eventsList = document.createElement('ul');
+                    eventsList.className = 'day-events';
+                    
+                    if (bookingsByDate[dateString]) {
+    const bookingsCount = bookingsByDate[dateString].length;
+    const eventItem = document.createElement('li');
+    eventItem.className = 'day-event';
+    
+    // Check if mobile view (window width <= 768px)
+    const isMobile = window.innerWidth <= 768;
+    
+    if (isMobile) {
+        // For mobile - just show the number
+        eventItem.textContent = bookingsCount;
+    } else {
+        // For desktop - show full text
+        if (bookingsCount >= 10) {
+            eventItem.textContent = `${bookingsCount} bookings`;
+            eventItem.className += ' full';
+        } else {
+            eventItem.textContent = `${bookingsCount} booking${bookingsCount !== 1 ? 's' : ''}`;
+        }
+    }
+    
+    eventsList.appendChild(eventItem);
+}
+                    
+                    dayCell.appendChild(eventsList);
+                    
+                    // Add click event to show day view
+                    dayCell.addEventListener('click', () => {
+                        showDayView(date);
+                    });
+                    
+                    calendarDays.appendChild(dayCell);
+                }
+                
+                // Show success message
+                showSuccessMessage('calendarSuccess', 'Calendar loaded successfully');
+            } catch (error) {
+                console.error('Error rendering calendar:', error);
+                calendarDays.innerHTML = '<div class="text-center text-danger">Failed to load calendar</div>';
+                showErrorMessage('calendarError', 'Failed to load calendar');
+            }
+        };
+        
+        // Show day view
+        const showDayView = async (date) => {
+            try {
+                // Remove selected class from all days
+                document.querySelectorAll('.calendar-day').forEach(day => {
+                    day.classList.remove('selected');
+                });
+                
+                // Add selected class to clicked day
+                const dayElements = document.querySelectorAll('.calendar-day:not(.empty)');
+                const clickedDay = Array.from(dayElements).find(day => {
+                    return parseInt(day.querySelector('.day-number').textContent) === date.getDate();
+                });
+                
+                if (clickedDay) {
+                    clickedDay.classList.add('selected');
+                }
+                
+                dayViewTable.innerHTML = '<tr><td colspan="4" class="text-center"><div class="spinner"></div></td></tr>';
+                
+                // Format date for display
+                const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                dayViewDate.textContent = date.toLocaleDateString('en-US', options);
+                
+                // Format date for query without timezone conversion
+                const dateString = `${date.getFullYear()}-${(date.getMonth()+1).toString().padStart(2, '0')}-${date.getDate().toString().padStart(2, '0')}`;
+                
+                // Get bookings for the selected date
+                const { data: bookings, error } = await supabase
+                    .from('bookings')
+                    .select('*')
+                    .eq('booking_date', dateString)
+                    .order('start_time', { ascending: true });
+                
+                if (error) throw error;
+                
+                dayViewTable.innerHTML = '';
+                
+                if (bookings.length === 0) {
+                    dayViewTable.innerHTML = '<tr><td colspan="4" class="text-center">No bookings for this day</td></tr>';
+                    return;
+                }
+                
+                bookings.forEach(booking => {
+    const row = dayViewTable.insertRow();
+    
+    
+    row.insertCell(0).textContent = `${booking.start_time} - ${booking.end_time}`;
+    row.insertCell(1).textContent = booking.name;
+const mobileCell = row.insertCell(2);
+const callLink = document.createElement('a');
+callLink.href = `tel:${booking.mobile}`;
+callLink.innerHTML = `<i class="fas fa-phone"></i> ${booking.mobile}`;
+callLink.className = 'call-link';
+mobileCell.appendChild(callLink);    
+    // Add type badge
+    const typeCell = row.insertCell(3);
+    const typeBadge = document.createElement('span');
+    typeBadge.className = booking.type === 'fullnet' ? 'badge badge-info' : 'badge';
+    typeBadge.textContent = booking.type || 'normal';
+    typeCell.appendChild(typeBadge);
+    
+    
+                    
+                    // Actions cell
+                    const actionsCell = row.insertCell(3);
+                    actionsCell.style.whiteSpace = 'nowrap';
+                    
+                    
+                    
+                    
+                    
+                    
+                    const editBtn = document.createElement('button');
+                    editBtn.className = 'btn btn-warning btn-sm ml-1';
+                    editBtn.innerHTML = '<i class="fas fa-edit"></i>';
+                    editBtn.title = 'Edit';
+                    editBtn.addEventListener('click', () => editBooking(booking.id));
+                    actionsCell.appendChild(editBtn);
+                    
+                    const deleteBtn = document.createElement('button');
+                    deleteBtn.className = 'btn btn-danger btn-sm ml-1';
+                    deleteBtn.innerHTML = '<i class="fas fa-trash"></i>';
+                    deleteBtn.title = 'Delete';
+                    deleteBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        confirmDeleteBooking(booking.id, e);
+                    });
+                    actionsCell.appendChild(deleteBtn);
+                });
+                
+                // Scroll to day view
+                document.getElementById('dayViewTable').scrollIntoView({ behavior: 'smooth' });
+                
+                // Show success message
+                showSuccessMessage('calendarSuccess', 'Day view loaded successfully');
+            } catch (error) {
+                console.error('Error loading day view:', error);
+                dayViewTable.innerHTML = '<tr><td colspan="4" class="text-center text-danger">Failed to load day view</td></tr>';
+                showErrorMessage('calendarError', 'Failed to load day view');
+            }
+        };
+        
+        // Load reports data with real Supabase queries
+        const loadReportsData = async () => {
+            try {
+                reportDataTable.innerHTML = '<tr><td colspan="4" class="text-center"><div class="spinner"></div></td></tr>';
+                
+                // Determine date range based on report type
+                let startDate, endDate;
+                const today = new Date();
+                
+                switch(reportType.value) {
+                    case 'daily':
+                        startDate = reportDate.value ? new Date(reportDate.value) : today;
+                        startDate.setHours(0, 0, 0, 0);
+                        endDate = new Date(startDate);
+                        endDate.setHours(23, 59, 59, 999);
+                        break;
+                        
+                    case 'weekly':
+                        startDate = new Date(today);
+                        startDate.setDate(today.getDate() - today.getDay()); // Start of week (Sunday)
+                        startDate.setHours(0, 0, 0, 0);
+                        endDate = new Date(startDate);
+                        endDate.setDate(startDate.getDate() + 6); // End of week (Saturday)
+                        endDate.setHours(23, 59, 59, 999);
+                        break;
+                        
+                    case 'monthly':
+                        startDate = new Date(today.getFullYear(), today.getMonth(), 1);
+                        endDate = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+                        endDate.setHours(23, 59, 59, 999);
+                        break;
+                        
+                    case 'custom':
+                        startDate = new Date(reportStartDate.value);
+                        endDate = new Date(reportEndDate.value);
+                        if (!startDate || !endDate) {
+                            showErrorMessage('reportsError', 'Please select both start and end dates');
+                            return;
+                        }
+                        startDate.setHours(0, 0, 0, 0);
+                        endDate.setHours(23, 59, 59, 999);
+                        break;
+                }
+                
+                // Format dates for Supabase query
+                const startDateStr = startDate.toISOString().split('T')[0];
+                const endDateStr = endDate.toISOString().split('T')[0];
+                
+                // Fetch bookings data
+                const { data: bookings, error: bookingsError } = await supabase
+                    .from('bookings')
+                    .select('*')
+                    .gte('booking_date', startDateStr)
+                    .lte('booking_date', endDateStr)
+                    .order('booking_date', { ascending: true });
+                
+                if (bookingsError) throw bookingsError;
+                
+                // Group bookings by date and calculate metrics with new pricing
+                const reportData = {};
+                
+                bookings.forEach(booking => {
+                    const date = booking.booking_date;
+                    
+                    
+                    if (!reportData[date]) {
+                        reportData[date] = {
+                            date: date,
+                            bookings: 0,
+                            revenue: 0,
+                            utilization: 0
+                        };
+                    }
+                    
+                    reportData[date].bookings++;
+                    
+                });
+                
+                // Calculate utilization (assuming 20 available slots per day)
+                Object.keys(reportData).forEach(date => {
+                    reportData[date].utilization = Math.round((reportData[date].bookings / 20) * 100);
+                });
+                
+                // Convert to array and sort by date
+                const reportDataArray = Object.values(reportData).sort((a, b) => 
+                    new Date(a.date) - new Date(b.date)
+                );
+                
+                // Populate table with real data
+                reportDataTable.innerHTML = '';
+                
+                if (reportDataArray.length === 0) {
+                    reportDataTable.innerHTML = '<tr><td colspan="4" class="text-center">No bookings found in selected period</td></tr>';
+                    return;
+                }
+                
+                reportDataArray.forEach(item => {
+                    const row = reportDataTable.insertRow();
+                    
+                    // Format date
+                    const date = new Date(item.date);
+                    const formattedDate = date.toLocaleDateString('en-US', { 
+                        year: 'numeric', 
+                        month: 'short', 
+                        day: 'numeric',
+                        weekday: 'short'
+                    });
+                    
+                    row.insertCell(0).textContent = formattedDate;
+                    row.insertCell(1).textContent = item.bookings;
+                    row.insertCell(2).textContent = `-`;
+                    row.insertCell(3).textContent = `${item.utilization}%`;
+                });
+                
+                // Update charts with real data
+                updateReportCharts(reportDataArray);
+                
+                // Show success message
+                showSuccessMessage('reportsSuccess', 'Report generated successfully');
+            } catch (error) {
+                console.error('Error loading report data:', error);
+                reportDataTable.innerHTML = '<tr><td colspan="4" class="text-center text-danger">Failed to generate report</td></tr>';
+                showErrorMessage('reportsError', 'Failed to generate report');
+            }
+        };
+        
+        // Initialize charts
+       // Initialize charts
+const initCharts = () => {
+    // Weekly bookings chart
+    const weeklyCtx = document.getElementById('weeklyBookingsChart').getContext('2d');
+    weeklyBookingsChart = new Chart(weeklyCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+            datasets: [{
+                label: 'Bookings',
+                data: [],
+                backgroundColor: 'rgba(72, 149, 239, 0.7)',
+                borderColor: 'rgba(72, 149, 239, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+    
+    // Peak hours chart in 24-hour format (05:00 to 00:00)
+const peakCtx = document.getElementById('peakHoursChart').getContext('2d');
+peakHoursChart = new Chart(peakCtx, {
+    type: 'line',
+    data: {
+        labels: [
+            '05:00', '06:00', '07:00', '08:00', '09:00', '10:00',
+            '11:00', '12:00', '13:00', '14:00', '15:00', '16:00',
+            '17:00', '18:00', '19:00', '20:00', '21:00', '22:00',
+            '23:00', '00:00'
+        ],
+        datasets: [{
+            label: 'Bookings',
+            data: [],
+            backgroundColor: 'rgba(76, 201, 240, 0.2)',
+            borderColor: 'rgba(76, 201, 240, 1)',
+            borderWidth: 2,
+            tension: 0.4,
+            fill: true
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+
+    
+    // Bookings trend chart
+    const trendCtx = document.getElementById('bookingsTrendChart').getContext('2d');
+    bookingsTrendChart = new Chart(trendCtx, {
+        type: 'line',
+        data: {
+            labels: [],
+            datasets: [{
+                label: 'Bookings',
+                data: [],
+                backgroundColor: 'rgba(72, 149, 239, 0.2)',
+                borderColor: 'rgba(72, 149, 239, 1)',
+                borderWidth: 2,
+                tension: 0.4,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+    
+    // Load real data for charts
+    loadWeeklyBookingsData();
+    loadPeakHoursData();
+};
+
+// Load weekly bookings data for the chart
+const loadWeeklyBookingsData = async () => {
+    try {
+        // Get start and end of current week
+        const today = new Date();
+        const startOfWeek = new Date(today);
+        startOfWeek.setDate(today.getDate() - today.getDay()); // Start from Sunday
+        const endOfWeek = new Date(startOfWeek);
+        endOfWeek.setDate(startOfWeek.getDate() + 6); // End on Saturday
+        
+        // Format dates for query
+        const startDateStr = startOfWeek.toISOString().split('T')[0];
+        const endDateStr = endOfWeek.toISOString().split('T')[0];
+        
+        // Get bookings for the week
+        const { data: bookings, error } = await supabase
+            .from('bookings')
+            .select('*')
+            .gte('booking_date', startDateStr)
+            .lte('booking_date', endDateStr);
+        
+        if (error) throw error;
+        
+        // Initialize array for each day of week (0=Sunday, 6=Saturday)
+        const bookingsByDay = [0, 0, 0, 0, 0, 0, 0];
+        
+        // Count bookings for each day
+        bookings.forEach(booking => {
+            const bookingDate = new Date(booking.booking_date);
+            const dayOfWeek = bookingDate.getDay(); // 0-6 (Sun-Sat)
+            bookingsByDay[dayOfWeek]++;
+        });
+        
+        // Reorder to start with Monday (index 1)
+        const chartData = [
+            bookingsByDay[1], // Monday
+            bookingsByDay[2], // Tuesday
+            bookingsByDay[3], // Wednesday
+            bookingsByDay[4], // Thursday
+            bookingsByDay[5], // Friday
+            bookingsByDay[6], // Saturday
+            bookingsByDay[0]  // Sunday
+        ];
+        
+        // Update chart
+        weeklyBookingsChart.data.datasets[0].data = chartData;
+        weeklyBookingsChart.update();
+        
+    } catch (error) {
+        console.error('Error loading weekly bookings data:', error);
+    }
+};
+
+// Load peak hours data for the chart
+const loadPeakHoursData = async () => {
+    try {
+        // Get bookings from the last 30 days
+        const thirtyDaysAgo = new Date();
+        thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+        const startDateStr = thirtyDaysAgo.toISOString().split('T')[0];
+        const todayStr = new Date().toISOString().split('T')[0];
+        
+        const { data: bookings, error } = await supabase
+            .from('bookings')
+            .select('start_time')
+            .gte('booking_date', startDateStr)
+            .lte('booking_date', todayStr);
+        
+        if (error) throw error;
+        
+        // Initialize array for each hour (5 AM to 10 PM)
+        // 5 AM (index 0) to 12 AM next day (index 19)
+const bookingsByHour = Array(20).fill(0);
+
+// Count bookings for each hour
+bookings.forEach(booking => {
+    const hour = parseInt(booking.start_time.split(':')[0]);
+
+    // Handle hours from 5 AM to 12 AM
+    if (hour >= 5 && hour <= 23) {
+        bookingsByHour[hour - 5]++; // 5 AM → index 0
+    } else if (hour === 0) {
+        bookingsByHour[19]++; // 12 AM → last index
+    }
+});
+
+// Update chart
+peakHoursChart.data.datasets[0].data = bookingsByHour;
+peakHoursChart.update();
+
+        
+    } catch (error) {
+        console.error('Error loading peak hours data:', error);
+    }
+};
+        
+        // Update charts with real data
+        const updateCharts = () => {
+            // In a real app, you would update charts with data from your database
+            // This is just a placeholder for the demo
+            
+            // Example: Update weekly bookings chart with random data
+            weeklyBookingsChart.data.datasets[0].data = [
+                Math.floor(Math.random() * 20) + 5,
+                Math.floor(Math.random() * 20) + 5,
+                Math.floor(Math.random() * 20) + 5,
+                Math.floor(Math.random() * 20) + 5,
+                Math.floor(Math.random() * 20) + 5,
+                Math.floor(Math.random() * 25) + 10,
+                Math.floor(Math.random() * 15) + 5
+            ];
+            weeklyBookingsChart.update();
+        };
+        
+        // Update report charts with real data
+        const updateReportCharts = (reportData) => {
+            // Prepare data for charts
+            const dates = reportData.map(item => {
+                const date = new Date(item.date);
+                return date.toLocaleDateString('en-US', { 
+                    month: 'short', 
+                    day: 'numeric' 
+                });
+            });
+            
+            const bookingsData = reportData.map(item => item.bookings);
+            const revenueData = reportData.map(item => item.revenue);
+            
+            // Update bookings trend chart
+            bookingsTrendChart.data.labels = dates;
+            bookingsTrendChart.data.datasets[0].data = bookingsData;
+            bookingsTrendChart.update();
+            
+            // Update revenue trend chart
+            
+        };
+
+        // Initialize date pickers with default values
+        const initializeReportDatePickers = () => {
+            const today = new Date();
+            const formattedToday = today.toISOString().split('T')[0];
+            
+            // Set default date to today
+            reportDate.value = formattedToday;
+            
+            // Set default custom range to current week
+            const startOfWeek = new Date(today);
+            startOfWeek.setDate(today.getDate() - today.getDay());
+            const endOfWeek = new Date(startOfWeek);
+            endOfWeek.setDate(startOfWeek.getDate() + 6);
+            
+            reportStartDate.value = startOfWeek.toISOString().split('T')[0];
+            reportEndDate.value = endOfWeek.toISOString().split('T')[0];
+        };
+        
+        // Generate time slots for modal
+     // Update the generateTimeSlotsForModal function
+const generateTimeSlotsForModal = () => {
+    modalTimeSlot.innerHTML = '<option value="">Select Time Slot</option>';
+    
+    // Generate time slots from 05:00 to 23:30 with 30-minute intervals
+    for (let hour = 5; hour <= 23; hour++) {
+        for (let minute = 0; minute < 60; minute += 30) {
+            // Skip invalid times (like 24:30)
+            if (hour === 23 && minute === 30) break;
+            
+            const startHour = String(hour).padStart(2, '0');
+            const startMin = String(minute).padStart(2, '0');
+            
+            // Calculate end time
+            let endHour = hour;
+            let endMin = minute + 30;
+            if (endMin === 60) {
+                endHour++;
+                endMin = 0;
+            }
+            endHour = String(endHour).padStart(2, '0');
+            endMin = String(endMin).padStart(2, '0');
+            
+            // Handle midnight case
+            const endTimeDisplay = endHour === '24' ? '00:00' : `${endHour}:${endMin}`;
+            
+            const option = document.createElement('option');
+            option.value = `${startHour}:${startMin}-${endHour}:${endMin}`;
+            option.textContent = `${startHour}:${startMin} - ${endTimeDisplay}`;
+            modalTimeSlot.appendChild(option);
+        }
+    }
+    
+    
+const customOption = document.createElement('option');
+    customOption.value = 'custom';
+    customOption.textContent = 'Custom Duration';
+    modalTimeSlot.appendChild(customOption);
+};
+
+// Add this after the generateTimeSlotsForModal function
+const setupCustomDurationFields = () => {
+    // When custom duration is selected
+    modalTimeSlot.addEventListener('change', () => {
+        if (modalTimeSlot.value === 'custom') {
+            // Create custom duration fields
+            const container = document.createElement('div');
+            container.id = 'customDurationContainer';
+            
+            const startTimeLabel = document.createElement('label');
+            startTimeLabel.textContent = 'Start Time';
+            container.appendChild(startTimeLabel);
+            
+            const startTimeSelect = document.createElement('select');
+            startTimeSelect.id = 'customStartTime';
+            startTimeSelect.className = 'form-control';
+            
+            // Populate start times (every 30 minutes)
+            for (let hour = 5; hour <= 23; hour++) {
+                for (let minute = 0; minute < 60; minute += 30) {
+                    if (hour === 23 && minute === 30) break;
+                    const option = document.createElement('option');
+                    option.value = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+                    option.textContent = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+                    startTimeSelect.appendChild(option);
+                }
+            }
+            container.appendChild(startTimeSelect);
+            
+            const durationLabel = document.createElement('label');
+            durationLabel.textContent = 'Duration (hours)';
+            container.appendChild(durationLabel);
+            
+            const durationSelect = document.createElement('select');
+            durationSelect.id = 'customDuration';
+            durationSelect.className = 'form-control';
+            
+            // Add duration options (0.5 to 6 hours in 0.5 increments)
+            for (let i = 0.5; i <= 6; i += 0.5) {
+                const option = document.createElement('option');
+                option.value = i;
+                option.textContent = `${i} hour${i !== 1 ? 's' : ''}`;
+                durationSelect.appendChild(option);
+            }
+            container.appendChild(durationSelect);
+            
+            // Insert after the time slot select
+            modalTimeSlot.parentNode.insertBefore(container, modalTimeSlot.nextSibling);
+        } else {
+            // Remove custom duration fields if they exist
+            const existingContainer = document.getElementById('customDurationContainer');
+            if (existingContainer) {
+                existingContainer.remove();
+            }
+        }
+    });
+};
+
+
+
+        
+        // Open booking modal
+        const openBookingModal = (bookingId = null) => {
+            // Reset form
+            bookingModalForm.reset();
+            deleteBookingBtn.style.display = 'none';
+            
+            if (bookingId) {
+                // Edit mode
+                modalBookingTitle.textContent = 'Edit Booking';
+                bookingIdInput.value = bookingId;
+                deleteBookingBtn.style.display = 'inline-block';
+                
+                // Load booking data
+                loadBookingData(bookingId);
+            } else {
+                // Add mode
+                modalBookingTitle.textContent = 'Add New Booking';
+                bookingIdInput.value = '';
+                
+                // Set default date to today
+                const today = new Date();
+                const dd = String(today.getDate()).padStart(2, '0');
+                const mm = String(today.getMonth() + 1).padStart(2, '0');
+                const yyyy = today.getFullYear();
+                modalDate.value = `${yyyy}-${mm}-${dd}`;
+            }
+            
+            // Show modal
+            bookingModal.classList.add('show');
+        };
+        
+        // Load booking data for editing
+        const loadBookingData = async (bookingId) => {
+            try {
+                const { data: booking, error } = await supabase
+                    .from('bookings')
+                    .select('*')
+                    .eq('id', bookingId)
+                    .single();
+                
+                if (error) throw error;
+                
+                // Populate form fields
+                modalName.value = booking.name;
+                modalMobile.value = booking.mobile;
+                modalDate.value = booking.booking_date;
+                modalTimeSlot.value = `${booking.start_time}-${booking.end_time}`;
+                modalNotes.value = booking.notes || '';
+                modalType.value = booking.type || 'normal';
+                
+            } catch (error) {
+                console.error('Error loading booking:', error);
+                showErrorMessage('bookingsError', 'Failed to load booking data');
+                bookingModal.classList.remove('show');
+            }
+        };
+        
+        // Save booking (add or update)
+        // Update the saveBooking function
+const saveBooking = async () => {
+    try {
+        // Validate form
+        if (!modalName.value || !modalMobile.value || !modalDate.value || !modalTimeSlot.value) {
+            showErrorMessage('bookingsError', 'Please fill all required fields');
+            return;
+        }
+        
+        // Validate mobile number
+        const mobileRegex = /^[0-9]{10}$/;
+        if (!mobileRegex.test(modalMobile.value)) {
+            showErrorMessage('bookingsError', 'Please enter a valid 10-digit mobile number');
+            return;
+        }
+        
+        // Show loading state
+        saveBookingBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+        
+        // Handle time slot - either from dropdown or custom duration
+        let startTime, endTime;
+        
+        if (modalTimeSlot.value === 'custom') {
+            const customStartTime = document.getElementById('customStartTime').value;
+            const duration = parseFloat(document.getElementById('customDuration').value);
+            
+            // Parse start time
+            const [startHour, startMinute] = customStartTime.split(':').map(Number);
+            
+            // Calculate end time
+            let endHour = startHour + Math.floor(duration);
+            let endMinute = startMinute + ((duration % 1) * 60);
+            
+            if (endMinute >= 60) {
+                endHour++;
+                endMinute -= 60;
+            }
+            
+            // Handle midnight case
+            if (endHour >= 24) endHour = 0;
+            
+            startTime = `${String(startHour).padStart(2, '0')}:${String(startMinute).padStart(2, '0')}`;
+            endTime = `${String(endHour).padStart(2, '0')}:${String(endMinute).padStart(2, '0')}`;
+        } else {
+            [startTime, endTime] = modalTimeSlot.value.split('-');
+        }
+        
+        // Prepare booking data
+        const bookingData = {
+            name: modalName.value,
+            mobile: modalMobile.value,
+            booking_date: modalDate.value,
+            time_slot: `${startTime}-${endTime}`,
+            start_time: startTime,
+            end_time: endTime,
+            notes: modalNotes.value,
+            type: modalType.value
+        };
+        
+        // Rest of the save function remains the same...
+        if (bookingIdInput.value) {
+            // Update existing booking
+            const { data, error } = await supabase
+                .from('bookings')
+                .update(bookingData)
+                .eq('id', bookingIdInput.value)
+                .select();
+            
+            if (error) throw error;
+            
+            showSuccessMessage('bookingsSuccess', 'Booking updated successfully');
+        } else {
+            // Create new booking
+            const { data, error } = await supabase
+                .from('bookings')
+                .insert([bookingData])
+                .select();
+            
+            if (error) throw error;
+            
+            showSuccessMessage('bookingsSuccess', 'Booking created successfully');
+        }
+        
+        // Close modal
+        bookingModal.classList.remove('show');
+        
+        // Refresh bookings list
+        loadAllBookings();
+        
+        // Refresh dashboard if on dashboard
+        if (document.getElementById('dashboardSection').style.display === 'block') {
+            loadDashboardData();
+        }
+        
+        // Refresh calendar if on calendar
+        if (document.getElementById('calendarSection').style.display === 'block') {
+            renderCalendar();
+        }
+        
+    } catch (error) {
+        console.error('Error saving booking:', error);
+        showErrorMessage('bookingsError', 'Failed to save booking');
+        saveBookingBtn.innerHTML = '<i class="fas fa-save"></i> Save Booking';
+    }
+};
+        
+        // View booking details
+        const viewBooking = async (bookingId) => {
+            try {
+                const { data: booking, error } = await supabase
+                    .from('bookings')
+                    .select('*')
+                    .eq('id', bookingId)
+                    .single();
+                
+                if (error) throw error;
+                
+                // Format dates
+                const bookingDate = new Date(booking.booking_date);
+                const formattedDate = bookingDate.toLocaleDateString('en-US', { 
+                    weekday: 'long', 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                });
+                
+                const createdAt = new Date(booking.created_at);
+                const formattedCreatedAt = createdAt.toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'short', 
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                // Show booking details in modal
+                modalBookingTitle.textContent = 'Booking Details';
+                bookingIdInput.value = booking.id;
+                
+                modalName.value = booking.name;
+                modalMobile.value = booking.mobile;
+                modalDate.value = booking.booking_date;
+                modalTimeSlot.value = `${booking.start_time}-${booking.end_time}`;
+                modalNotes.value = booking.notes || '';
+                
+                // Disable all fields
+                modalName.disabled = true;
+                modalMobile.disabled = true;
+                modalDate.disabled = true;
+                modalTimeSlot.disabled = true;
+                modalNotes.disabled = true;
+                
+                // Hide save and delete buttons
+                saveBookingBtn.style.display = 'none';
+                deleteBookingBtn.style.display = 'none';
+                
+                // Show modal
+                bookingModal.classList.add('show');
+                
+                // Add close button
+                const closeBtn = document.createElement('button');
+                closeBtn.className = 'btn btn-secondary';
+                closeBtn.textContent = 'Close';
+                closeBtn.addEventListener('click', () => {
+                    bookingModal.classList.remove('show');
+                });
+                
+                // Add to modal footer
+                const modalFooter = document.querySelector('#bookingModal .modal-footer');
+                modalFooter.insertBefore(closeBtn, modalFooter.firstChild);
+                
+                // When modal closes, reset form
+                bookingModal.addEventListener('hidden.bs.modal', () => {
+                    modalName.disabled = false;
+                    modalMobile.disabled = false;
+                    modalDate.disabled = false;
+                    modalTimeSlot.disabled = false;
+                    modalNotes.disabled = false;
+                    saveBookingBtn.style.display = 'inline-block';
+                    
+                    // Remove close button
+                    if (modalFooter.contains(closeBtn)) {
+                        modalFooter.removeChild(closeBtn);
+                    }
+                });
+                
+            } catch (error) {
+                console.error('Error viewing booking:', error);
+                showErrorMessage('bookingsError', 'Failed to load booking details');
+            }
+        };
+        
+        // Edit booking
+        const editBooking = (bookingId) => {
+            openBookingModal(bookingId);
+        };
+        
+        // Confirm delete booking
+        const confirmDeleteBooking = (bookingId, event = null) => {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            
+            selectedBookingId = bookingId;
+            
+            confirmModalTitle.textContent = 'Confirm Delete';
+            confirmModalMessage.textContent = 'Are you sure you want to delete this booking? This action cannot be undone.';
+            confirmActionBtn.className = 'btn btn-danger';
+            confirmActionBtn.textContent = 'Delete';
+            
+            // Clear any previous click handlers
+            confirmActionBtn.onclick = null;
+            
+            // Set up the click handler for the confirm button
+            confirmActionBtn.addEventListener('click', executeConfirmedAction);
+            
+            confirmModal.classList.add('show');
+        };
+
+        // Execute confirmed action (delete booking)
+        const executeConfirmedAction = async () => {
+            try {
+                if (!selectedBookingId) return;
+                
+                confirmActionBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Deleting...';
+                
+                // Delete booking
+                const { error } = await supabase
+                    .from('bookings')
+                    .delete()
+                    .eq('id', selectedBookingId);
+                
+                if (error) throw error;
+                
+                // Close modals
+                bookingModal.classList.remove('show');
+                confirmModal.classList.remove('show');
+                
+                // Show success message
+                showSuccessMessage('bookingsSuccess', 'Booking deleted successfully');
+                
+                // Refresh bookings list
+                loadAllBookings();
+                
+                // Refresh dashboard if on dashboard
+                if (document.getElementById('dashboardSection').style.display === 'block') {
+                    loadDashboardData();
+                }
+                
+                // Refresh calendar if on calendar
+                if (document.getElementById('calendarSection').style.display === 'block') {
+                    renderCalendar();
+                }
+                
+            } catch (error) {
+                console.error('Error deleting booking:', error);
+                showErrorMessage('bookingsError', 'Failed to delete booking');
+                confirmModal.classList.remove('show');
+            } finally {
+                selectedBookingId = null;
+                confirmActionBtn.innerHTML = 'Delete';
+                // Remove the click handler to prevent multiple binds
+                confirmActionBtn.onclick = null;
+            }
+        };
+        
+        // Export bookings
+        const exportBookings = async () => {
+    try {
+        exportBookingsBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Exporting...';
+        
+        // Get all bookings (with current filters applied)
+        let query = supabase
+            .from('bookings')
+            .select('*')
+            .order('booking_date', { ascending: false })
+            .order('start_time', { ascending: true });
+        
+        
+        
+        const { data: bookings, error } = await query;
+        if (error) throw error;
+        
+        // Prepare PDF
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+
+        doc.setFontSize(16);
+        doc.text("Bookings Report", 14, 15);
+        doc.setFontSize(10);
+        doc.text(`Generated on: ${new Date().toLocaleString()}`, 14, 22);
+
+        // Convert bookings to table data
+        const tableData = bookings.map(booking => {
+            const bookingDate = new Date(booking.booking_date).toLocaleDateString('en-US', { 
+                year: 'numeric', month: 'short', day: 'numeric' 
+            });
+            const createdAt = new Date(booking.created_at).toLocaleString('en-US', { 
+                year: 'numeric', month: 'short', day: 'numeric', 
+                hour: '2-digit', minute: '2-digit' 
+            });
+            return [
+                booking.id,
+                booking.name,
+                bookingDate,
+                `${booking.start_time} - ${booking.end_time}`,
+                booking.type || 'normal',
+                booking.mobile,
+                createdAt
+            ];
+        });
+
+        // Add table
+        doc.autoTable({
+            head: [['ID', 'Name', 'Date', 'Time Slot', 'Type', 'Mobile', 'Booked On']],
+            body: tableData,
+            startY: 28,
+            styles: { fontSize: 9, cellPadding: 3 }
+        });
+
+        // Save PDF
+        doc.save(`synergy_bookings_${new Date().toISOString().split('T')[0]}.pdf`);
+
+        showSuccessMessage('bookingsSuccess', 'Bookings exported as PDF successfully');
+    } catch (error) {
+        console.error('Error exporting bookings:', error);
+        showErrorMessage('bookingsError', 'Failed to export bookings');
+    } finally {
+        exportBookingsBtn.innerHTML = '<i class="fas fa-file-export"></i> Export';
+    }
+};
+        
+        // Generate PDF report
+        const generatePDFReport = () => {
+    try {
+        generateReportBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+        
+        // Create new PDF document
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        
+        // Add title
+        doc.setFontSize(18);
+        doc.text('Synergy Sports Academy - Booking Report', 15, 15);
+        
+        // Add date
+        doc.setFontSize(12);
+        doc.text(`Generated on: ${new Date().toLocaleDateString()}`, 15, 25);
+        
+        // Get report data from the table
+        const table = document.getElementById('reportDataTable');
+        const rows = [];
+        
+        // Add headers
+        const headers = [];
+        const ths = table.querySelectorAll('thead th');
+        ths.forEach(th => headers.push(th.textContent));
+        
+        // Add data rows
+        const trs = table.querySelectorAll('tbody tr');
+        trs.forEach(tr => {
+            const row = [];
+            tr.querySelectorAll('td').forEach(td => row.push(td.textContent));
+            rows.push(row);
+        });
+        
+        // Add table to PDF
+        doc.autoTable({
+            head: [headers],
+            body: rows,
+            startY: 30,
+            styles: {
+                fontSize: 10,
+                cellPadding: 2,
+                valign: 'middle'
+            },
+            headStyles: {
+                fillColor: [15, 184, 224], // Primary color
+                textColor: 255 // White text
+            }
+        });
+        
+        // Save the PDF
+        doc.save(`Synergy_Report_${new Date().toISOString().split('T')[0]}.pdf`);
+        
+        showSuccessMessage('reportsSuccess', 'PDF report generated successfully');
+        
+    } catch (error) {
+        console.error('Error generating PDF:', error);
+        showErrorMessage('reportsError', 'Failed to generate PDF report');
+    } finally {
+        generateReportBtn.innerHTML = '<i class="fas fa-file-pdf"></i> Generate PDF';
+    }
+};
+        
+       
+        
+        // Show success message
+        const showSuccessMessage = (elementId, message) => {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.style.display = 'block';
+            
+            setTimeout(() => {
+                element.style.display = 'none';
+            }, 5000);
+        };
+        
+        // Show error message
+        const showErrorMessage = (elementId, message) => {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.style.display = 'block';
+            
+            setTimeout(() => {
+                element.style.display = 'none';
+            }, 5000);
+        };
+        
+        // Initialize the admin dashboard when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+    initAdminDashboard();
+    initAutoRefresh(); // Add this line
+});
+
+ const togglePastBookingsBtn = document.getElementById('togglePastBookings');
+    if (togglePastBookingsBtn) {
+        togglePastBookingsBtn.addEventListener('click', () => {
+            showPastBookings = !showPastBookings;
+            
+            // Update button appearance
+            togglePastBookingsBtn.classList.toggle('active', showPastBookings);
+            togglePastBookingsBtn.classList.toggle('showing-past', showPastBookings);
+            
+            // Update button tooltip
+            togglePastBookingsBtn.title = showPastBookings ? 'Show upcoming bookings' : 'Show past bookings';
+            
+            // Reset pagination and reload bookings
+            currentPage = 1;
+            loadAllBookings();
+        });
+    }
+
+
+    </script>
+</body>
+</html>
